@@ -1,0 +1,69 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>نظام_ادارة_مدرسة</RootNamespace>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\AcademicView.Layout.resx">
+      <ManifestResourceName>نظام_ادارة_مدرسة.Views.AcademicView.Layout</ManifestResourceName>
+      <LogicalName>نظام_ادارة_مدرسة.Views.AcademicView.Layout.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\FinanceView.Layout.resx">
+      <ManifestResourceName>نظام_ادارة_مدرسة.Views.FinanceView.Layout</ManifestResourceName>
+      <LogicalName>نظام_ادارة_مدرسة.Views.FinanceView.Layout.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\HRView.Layout.resx">
+      <ManifestResourceName>نظام_ادارة_مدرسة.Views.HRView.Layout</ManifestResourceName>
+      <LogicalName>نظام_ادارة_مدرسة.Views.HRView.Layout.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Views\StudentsView.Layout.resx">
+      <ManifestResourceName>نظام_ادارة_مدرسة.Views.StudentsView.Layout</ManifestResourceName>
+      <LogicalName>نظام_ادارة_مدرسة.Views.StudentsView.Layout.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Services\**;Academic\**;Packaging\**;نظام ادارة مدرسة\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Services\**\*.cs" Link="%(Filename)%(Extension)" Visible="False" />
+    <Compile Include="Academic\**\*.cs" Link="%(Filename)%(Extension)" Visible="False" />
+
+    <None Update="Data\AcademicRepository.md" Visible="False" />
+    <None Update="Data\Entities.md" Visible="False" />
+    <None Update="Data\LocalDatabase.md" Visible="False" />
+    <None Update="Data\SchoolRepository.All.md" Visible="False" />
+    <None Update="Data\SchoolRepository.md" Visible="False" />
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+
+    <Compile Update="Views\ViewStyleHelper.cs" Visible="False" />
+    <Compile Update="DesignerResourceHelper.cs" Visible="False" />
+    <Compile Update="RoundedPanel.cs" Visible="False" />
+    <Compile Update="Theme.cs" Visible="False" />
+    <Compile Update="ThemedForm.cs" Visible="False" />
+    <EmbeddedResource Update="ThemedForm.resx" Visible="False" />
+    <Compile Update="ThemedView.cs" Visible="False" />
+    <EmbeddedResource Update="ThemedView.resx" Visible="False" />
+  </ItemGroup>
+
+</Project>
